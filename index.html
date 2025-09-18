@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Pessoas</title>
+</head>
+<body>
+    <h1>Cadastro de Pessoas</h1>
+    
+    <p>Quantas pessoas serão digitadas?</p>
+    <input type="number" id="numPessoas" placeholder="Digite o número de pessoas">
+    <button onclick="iniciarCadastro()">Enviar</button>
+
+    <div id="resultados"></div>
+
+    <script>
+        function iniciarCadastro() {
+            let numPessoas = document.getElementById("numPessoas").value;
+            numPessoas = parseInt(numPessoas);
+            
+            if (isNaN(numPessoas) || numPessoas <= 0) {
+                alert("Por favor, insira um número válido!");
+                return;
+            }
+
+            let nomes = [];
+            let idades = [];
+            let alturas = [];
+            let somaAlturas = 0;
+            let menoresDe16 = [];
+            
+            for (let i = 1; i <= numPessoas; i++) {
+                let nome = prompt("Digite o nome da " + i + "ª pessoa:");
+                let idade = parseInt(prompt("Digite a idade da " + i + "ª pessoa:"));
+                let altura = parseFloat(prompt("Digite a altura da " + i + "ª pessoa:"));
+                
+                nomes.push(nome);
+                idades.push(idade);
+                alturas.push(altura);
+                somaAlturas += altura;
+                
+                if (idade < 16) {
+                    menoresDe16.push(nome);
+                }
+            }
+
+            let alturaMedia = somaAlturas / numPessoas;
+            let porcentagemMenoresDe16 = (menoresDe16.length / numPessoas) * 100;
+            
+            let resultadoHTML = "";
+            resultadoHTML += "<p>Altura média: " + alturaMedia.toFixed(2) + "</p>";
+            resultadoHTML += "<p>Pessoas com menos de 16 anos: " + porcentagemMenoresDe16.toFixed(2) + "%</p>";
+            resultadoHTML += "<p>Nome das pessoas com menos de 16 anos: " + menoresDe16.join(", ") + "</p>";
+
+            document.getElementById("resultados").innerHTML = resultadoHTML;
+        }
+    </script>
+</body>
+</html>
+
